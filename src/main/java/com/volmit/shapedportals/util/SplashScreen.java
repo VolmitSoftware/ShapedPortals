@@ -45,7 +45,7 @@ public final class SplashScreen {
 
         StringBuilder splash = new StringBuilder("\n");
         for (int row = 0; row < ART.length; row++) {
-            splash.append(colorize(ART[row], fill, edge)).append(column[row]).append('\n');
+            splash.append(SplashScreenSupport.colorizeArt(ART[row], fill.toString(), edge.toString())).append(column[row]).append('\n');
         }
         ComponentLog.logLegacy(plugin, plugin.getLogger(), "", Level.INFO, splash.toString(), null);
     }
@@ -59,27 +59,5 @@ public final class SplashScreen {
                 "Server: " + server + " | MC Support: 26.1-26.3",
                 "Java: " + javaVersion + " | Date: " + date
         };
-    }
-
-    private static String colorize(String row, ChatColor fill, ChatColor edge) {
-        StringBuilder output = new StringBuilder(row.length() * 2);
-        boolean inFill = false;
-        boolean inEdge = false;
-        for (int index = 0; index < row.length(); index++) {
-            char glyph = row.charAt(index);
-            if (glyph == '█') {
-                if (!inFill) {
-                    output.append(fill);
-                    inFill = true;
-                    inEdge = false;
-                }
-            } else if (glyph != ' ' && !inEdge) {
-                output.append(edge);
-                inEdge = true;
-                inFill = false;
-            }
-            output.append(glyph);
-        }
-        return output.toString();
     }
 }

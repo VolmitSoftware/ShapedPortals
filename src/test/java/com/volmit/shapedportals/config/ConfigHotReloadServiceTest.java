@@ -4,6 +4,7 @@ import art.arcane.volmlib.util.hotload.ConfigHotloadEngine;
 import art.arcane.volmlib.util.localization.LanguageAudience;
 import art.arcane.volmlib.util.localization.PluginLanguageService;
 import com.volmit.shapedportals.ShapedPortals;
+import com.volmit.shapedportals.ShapedPortalsLifecycle;
 import com.volmit.shapedportals.localization.LanguageService;
 import com.volmit.shapedportals.localization.ShapedMessages;
 import org.junit.jupiter.api.Test;
@@ -76,7 +77,9 @@ class ConfigHotReloadServiceTest {
         when(runtime.hotReloadPollMillis()).thenReturn(250L);
         when(runtime.hotReloadCooldownMillis()).thenReturn(250L);
         ShapedPortals plugin = mock(ShapedPortals.class);
-        when(plugin.getLanguageService()).thenReturn(language);
+        ShapedPortalsLifecycle lifecycle = mock(ShapedPortalsLifecycle.class);
+        when(plugin.lifecycle()).thenReturn(lifecycle);
+        when(lifecycle.getLanguageService()).thenReturn(language);
         Logger logger = mock(Logger.class);
         when(plugin.getLogger()).thenReturn(logger);
         AtomicInteger rejected = new AtomicInteger();
@@ -84,7 +87,7 @@ class ConfigHotReloadServiceTest {
                 .warning("Rejected ShapedPortals file changes; the last known good settings remain active.");
         AtomicInteger reloads = new AtomicInteger();
         try (ConfigHotReloadService watcher = new ConfigHotReloadService(plugin, config)) {
-            when(plugin.reloadAll(false)).thenAnswer(invocation -> {
+            when(lifecycle.reloadAll(false)).thenAnswer(invocation -> {
                 language.install(language.prepare("en_US"));
                 watcher.requestReconfigure();
                 reloads.incrementAndGet();
@@ -154,12 +157,14 @@ class ConfigHotReloadServiceTest {
         when(runtime.hotReloadPollMillis()).thenReturn(250L);
         when(runtime.hotReloadCooldownMillis()).thenReturn(250L);
         ShapedPortals plugin = mock(ShapedPortals.class);
-        when(plugin.getLanguageService()).thenReturn(language);
+        ShapedPortalsLifecycle lifecycle = mock(ShapedPortalsLifecycle.class);
+        when(plugin.lifecycle()).thenReturn(lifecycle);
+        when(lifecycle.getLanguageService()).thenReturn(language);
         when(plugin.getLogger()).thenReturn(Logger.getAnonymousLogger());
         ConfigHotReloadService watcher = new ConfigHotReloadService(plugin, config);
         AtomicInteger reloads = new AtomicInteger();
         CountDownLatch restored = new CountDownLatch(1);
-        when(plugin.reloadAll(false)).thenAnswer(invocation -> {
+        when(lifecycle.reloadAll(false)).thenAnswer(invocation -> {
             language.install(language.prepare("en_US"));
             watcher.requestReconfigure();
             if (reloads.incrementAndGet() == 1) {

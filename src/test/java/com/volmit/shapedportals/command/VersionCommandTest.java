@@ -8,6 +8,7 @@ import art.arcane.volmlib.util.director.runtime.DirectorRuntimeEngine;
 import art.arcane.volmlib.util.director.runtime.DirectorSender;
 import art.arcane.volmlib.util.plugin.ComponentText;
 import com.volmit.shapedportals.ShapedPortals;
+import com.volmit.shapedportals.ShapedPortalsLifecycle;
 import com.volmit.shapedportals.localization.LanguageService;
 import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.PluginDescriptionFile;
@@ -32,10 +33,12 @@ class VersionCommandTest {
     @Test
     void bothCommandPathsPrintOnlyTheInstalledVersion() {
         ShapedPortals plugin = mock(ShapedPortals.class);
+        ShapedPortalsLifecycle lifecycle = mock(ShapedPortalsLifecycle.class);
+        when(plugin.lifecycle()).thenReturn(lifecycle);
         CommandSender sender = mock(CommandSender.class);
         DirectorSender invocationSender = mock(DirectorSender.class);
         when(plugin.getDescription()).thenReturn(new PluginDescriptionFile("ShapedPortals", "3.2.1-test", "test.Plugin"));
-        when(plugin.getLanguageService()).thenReturn(new LanguageService(directory.toFile(), Logger.getAnonymousLogger()));
+        when(lifecycle.getLanguageService()).thenReturn(new LanguageService(directory.toFile(), Logger.getAnonymousLogger()));
         when(sender.hasPermission("shapedportals.command")).thenReturn(true);
         when(invocationSender.getName()).thenReturn("Console");
         DirectorContextRegistry contexts = new DirectorContextRegistry();

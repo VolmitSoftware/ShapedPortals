@@ -19,10 +19,10 @@ public final class ShapedPortalsDebugCommands {
     @Director(name = "version", sync = true, description = "Show the installed {prefix} version", descriptionKey = "command.description.version")
     public void version(@Param(name = "sender", contextual = true) CommandSender sender) {
         if (!sender.hasPermission("shapedportals.command")) {
-            plugin.getPresentationService().command(sender, ShapedMessages.NO_PERMISSION, FeedbackTone.FAILURE);
+            plugin.lifecycle().getPresentationService().command(sender, ShapedMessages.NO_PERMISSION, FeedbackTone.FAILURE);
             return;
         }
-        plugin.getLanguageService().send(sender, ShapedMessages.VERSION,
+        plugin.lifecycle().getLanguageService().send(sender, ShapedMessages.VERSION,
                 MessageArgs.builder().untrusted("version", plugin.getDescription().getVersion()).build());
     }
 
@@ -32,9 +32,9 @@ public final class ShapedPortalsDebugCommands {
             @Param(name = "sender", contextual = true) CommandSender sender
     ) {
         if (!sender.hasPermission("shapedportals.debug")) {
-            plugin.getPresentationService().command(sender, ShapedMessages.NO_PERMISSION, FeedbackTone.FAILURE);
+            plugin.lifecycle().getPresentationService().command(sender, ShapedMessages.NO_PERMISSION, FeedbackTone.FAILURE);
             return;
         }
-        plugin.getDebugDump().request(sender, upload);
+        plugin.lifecycle().getDebugDump().request(sender, upload);
     }
 }

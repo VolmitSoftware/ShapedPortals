@@ -9,7 +9,7 @@ public final class UpdateNotifier implements AutoCloseable {
     public UpdateNotifier(ShapedPortals plugin) {
         updates = BukkitUpdateService.register(plugin, new BukkitUpdateService.Options(
                 "VolmitSoftware", "ShapedPortals", "shapedportals.update",
-                () -> plugin.getConfigService().runtime().updateNotifications()));
+                () -> plugin.lifecycle().getConfigService().runtime().updateNotifications()));
     }
 
     public void reconfigure() {

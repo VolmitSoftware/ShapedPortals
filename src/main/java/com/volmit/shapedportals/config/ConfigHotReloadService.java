@@ -58,7 +58,7 @@ public final class ConfigHotReloadService implements AutoCloseable {
     public void start() {
         configureEngine();
         configService.setSelfWriteListener(this::noteSelfWrite);
-        plugin.getLanguageService().setSelfWriteListener(this::noteSelfWrite);
+        plugin.lifecycle().getLanguageService().setSelfWriteListener(this::noteSelfWrite);
         scheduleNext(configService.runtime().hotReloadPollMillis());
     }
 
@@ -76,7 +76,7 @@ public final class ConfigHotReloadService implements AutoCloseable {
             return;
         }
         configService.setSelfWriteListener(null);
-        plugin.getLanguageService().setSelfWriteListener(null);
+        plugin.lifecycle().getLanguageService().setSelfWriteListener(null);
         engine.clear();
         executor.shutdownNow();
     }
@@ -112,7 +112,7 @@ public final class ConfigHotReloadService implements AutoCloseable {
 
     private void applySnapshots(Set<ConfigHotloadEngine.StableContentSnapshot> snapshots) {
         boolean enabled = configService.runtime().hotReloadEnabled();
-        LanguageService language = plugin.getLanguageService();
+        LanguageService language = plugin.lifecycle().getLanguageService();
         LinkedHashSet<ConfigHotloadEngine.StableContentSnapshot> configuration = new LinkedHashSet<>();
         ArrayList<ConfigHotloadEngine.StableContentSnapshot> personalLanguages = new ArrayList<>();
         for (ConfigHotloadEngine.StableContentSnapshot snapshot : snapshots) {
@@ -123,7 +123,7 @@ public final class ConfigHotReloadService implements AutoCloseable {
                 configuration.add(snapshot);
             }
         }
-        ReloadOutcome outcome = processSnapshots(engine, configuration, enabled, () -> plugin.reloadAll(false));
+        ReloadOutcome outcome = processSnapshots(engine, configuration, enabled, () -> plugin.lifecycle().reloadAll(false));
         for (ConfigHotloadEngine.StableContentSnapshot snapshot : personalLanguages) {
             ReloadOutcome personalOutcome = processSnapshots(engine, Set.of(snapshot), enabled,
                     () -> language.reloadSnapshot(snapshot.file(), snapshot.normalizedContent()));
@@ -145,7 +145,7 @@ public final class ConfigHotReloadService implements AutoCloseable {
 
     private void configureEngine() {
         RuntimeConfig config = configService.runtime();
-        File languageFile = plugin.getLanguageService().activeFile();
+        File languageFile = plugin.lifecycle().getLanguageService().activeFile();
         if (Objects.equals(configuredLanguageFile, languageFile) && configuredEnabled == config.hotReloadEnabled()) {
             engine.updateTiming(config.hotReloadPollMillis(), config.hotReloadCooldownMillis());
             return;
@@ -154,7 +154,7 @@ public final class ConfigHotReloadService implements AutoCloseable {
                 config.hotReloadPollMillis(),
                 config.hotReloadCooldownMillis(),
                 knownFiles(),
-                List.of(configService.dataFolder(), plugin.getLanguageService().languageDirectory())
+                List.of(configService.dataFolder(), plugin.lifecycle().getLanguageService().languageDirectory())
         );
         configuredLanguageFile = languageFile;
         configuredEnabled = config.hotReloadEnabled();
@@ -167,20 +167,20 @@ public final class ConfigHotReloadService implements AutoCloseable {
         FoliaScheduler.runGlobal(plugin, () -> {
             for (Player player : plugin.getServer().getOnlinePlayers()) {
                 if (player.hasPermission("shapedportals.config")) {
-                    plugin.getPresentationService().hotReload(player, success);
+                    plugin.lifecycle().getPresentationService().hotReload(player, success);
                 }
             }
         });
     }
 
     private List<File> knownFiles() {
-        ArrayList<File> files = new ArrayList<>(plugin.getLanguageService().files());
+        ArrayList<File> files = new ArrayList<>(plugin.lifecycle().getLanguageService().files());
         files.add(configService.configFile());
         return List.copyOf(files);
     }
 
     private boolean isManagedFile(File file) {
-        return isManagedFile(file, configService.configFile(), plugin.getLanguageService());
+        return isManagedFile(file, configService.configFile(), plugin.lifecycle().getLanguageService());
     }
 
     static ReloadOutcome processSnapshots(

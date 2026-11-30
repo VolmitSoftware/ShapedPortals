@@ -153,7 +153,7 @@ public final class ConfigEditorGui implements Listener {
             Category category = categoryAt(slot);
             if (category != null) {
                 if (category == Category.LANGUAGES) {
-                    plugin.getLanguageSwitcher().openEditor(player, this::openRootOwned);
+                    plugin.lifecycle().getLanguageSwitcher().openEditor(player, this::openRootOwned);
                 } else {
                     openCategoryOwned(player, category);
                 }
@@ -257,7 +257,7 @@ public final class ConfigEditorGui implements Listener {
     private void handleSettingClick(Player player, Category category, Setting setting, InventoryClickEvent event) {
         if (setting.kind() == SettingKind.LOCALE) {
             player.closeInventory();
-            plugin.getLanguageSwitcher().command(player, new String[]{"server"});
+            plugin.lifecycle().getLanguageSwitcher().command(player, new String[]{"server"});
             return;
         }
         if (setting.kind() == SettingKind.BOOLEAN) {
@@ -351,7 +351,7 @@ public final class ConfigEditorGui implements Listener {
     private void saveOffThread(SaveOperation operation) {
         try {
             String previousValue = operation.setting().reader().apply(configService.editableCopy());
-            plugin.applyConfigurationEdit(operation.mutation(), null);
+            plugin.lifecycle().applyConfigurationEdit(operation.mutation(), null);
             String appliedValue = operation.setting().reader().apply(configService.editableCopy());
             scheduleResult(operation.player(), () -> {
                 MessageArgs arguments = MessageArgs.builder()

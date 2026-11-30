@@ -50,7 +50,7 @@ public final class CommandService implements CommandExecutor, TabCompleter {
                 commands,
                 DirectorEngineOptions.builder()
                         .contexts(contexts())
-                        .textResolver(plugin.getLanguageService().directorResolver())
+                        .textResolver(plugin.lifecycle().getLanguageService().directorResolver())
                         .build()
         );
     }
@@ -75,7 +75,7 @@ public final class CommandService implements CommandExecutor, TabCompleter {
 
     private boolean executeCommand(CommandSender sender, String label, String[] args) {
         if (!sender.hasPermission("shapedportals.command") && requiresCommandPermission(args)) {
-            plugin.getPresentationService().command(sender, ShapedMessages.NO_PERMISSION, FeedbackTone.FAILURE);
+            plugin.lifecycle().getPresentationService().command(sender, ShapedMessages.NO_PERMISSION, FeedbackTone.FAILURE);
             return true;
         }
         try {
@@ -87,20 +87,20 @@ public final class CommandService implements CommandExecutor, TabCompleter {
             }
             List<String> arguments = normalizeOptionalArguments(Arrays.asList(args));
             DirectorExecutionResult result = director.execute(
-                    new DirectorInvocation(new BukkitDirectorSender(sender, plugin.getLanguageService()), label, arguments)
+                    new DirectorInvocation(new BukkitDirectorSender(sender, plugin.lifecycle().getLanguageService()), label, arguments)
             );
             if (!result.isHandled()) {
                 safeSendRootHelp(sender);
             }
         } catch (Throwable exception) {
             plugin.getLogger().log(Level.SEVERE, "ShapedPortals command execution failed", exception);
-            plugin.getPresentationService().command(sender, ShapedMessages.COMMAND_FAILED, FeedbackTone.FAILURE);
+            plugin.lifecycle().getPresentationService().command(sender, ShapedMessages.COMMAND_FAILED, FeedbackTone.FAILURE);
         }
         return true;
     }
 
     private boolean executeLanguageCommand(CommandSender sender, String[] arguments) {
-        return plugin.getLanguageSwitcher().command(sender, arguments);
+        return plugin.lifecycle().getLanguageSwitcher().command(sender, arguments);
     }
 
     @Override
@@ -121,10 +121,10 @@ public final class CommandService implements CommandExecutor, TabCompleter {
     private List<String> complete(CommandSender sender, String alias, String[] args) {
         try {
             if (args.length > 0 && args[0].equalsIgnoreCase("language")) {
-                return plugin.getLanguageSwitcher().complete(sender, Arrays.copyOfRange(args, 1, args.length));
+                return plugin.lifecycle().getLanguageSwitcher().complete(sender, Arrays.copyOfRange(args, 1, args.length));
             }
             return director.tabComplete(new DirectorInvocation(
-                    new BukkitDirectorSender(sender, plugin.getLanguageService()), alias, Arrays.asList(args))
+                    new BukkitDirectorSender(sender, plugin.lifecycle().getLanguageService()), alias, Arrays.asList(args))
             );
         } catch (Throwable exception) {
             plugin.getLogger().log(Level.SEVERE, "ShapedPortals tab completion failed", exception);
@@ -156,14 +156,14 @@ public final class CommandService implements CommandExecutor, TabCompleter {
             return false;
         }
         DirectorMiniMenu.deliver(sender, page.get(), ChatMenuStyle.theme(),
-                plugin.getLanguageService().directorResolver());
+                plugin.lifecycle().getLanguageService().directorResolver());
         return true;
     }
 
     private void sendRootHelp(CommandSender sender) {
         Optional<DirectorMiniMenu.DirectorHelpPage> page = DirectorMiniMenu.resolveHelp(director, List.of());
         page.ifPresent(helpPage -> DirectorMiniMenu.deliver(sender, helpPage,
-                ChatMenuStyle.theme(), plugin.getLanguageService().directorResolver()));
+                ChatMenuStyle.theme(), plugin.lifecycle().getLanguageService().directorResolver()));
     }
 
     private void safeSendRootHelp(CommandSender sender) {

@@ -96,12 +96,12 @@ public final class PortalNavigationService {
     public void teleport(Player player, String selection) {
         SelectionResult result = resolve(registry.allRecords(), selection);
         if (result.status() == SelectionStatus.NOT_FOUND) {
-            plugin.getPresentationService().command(player, ShapedMessages.PORTAL_NOT_FOUND,
+            plugin.lifecycle().getPresentationService().command(player, ShapedMessages.PORTAL_NOT_FOUND,
                     MessageArgs.builder().untrusted("portal", selection).build(), FeedbackTone.FAILURE);
             return;
         }
         if (result.status() == SelectionStatus.AMBIGUOUS) {
-            plugin.getPresentationService().command(player, ShapedMessages.PORTAL_AMBIGUOUS,
+            plugin.lifecycle().getPresentationService().command(player, ShapedMessages.PORTAL_AMBIGUOUS,
                     MessageArgs.builder().untrusted("portal", selection).trusted("matches", result.matches()).build(),
                     FeedbackTone.FAILURE);
             return;
@@ -110,12 +110,12 @@ public final class PortalNavigationService {
         PortalRecord record = result.record();
         World world = Bukkit.getWorld(record.worldId());
         if (world == null) {
-            plugin.getPresentationService().command(player, ShapedMessages.PORTAL_WORLD_UNAVAILABLE,
+            plugin.lifecycle().getPresentationService().command(player, ShapedMessages.PORTAL_WORLD_UNAVAILABLE,
                     MessageArgs.builder().untrusted("world", record.worldName()).build(), FeedbackTone.FAILURE);
             return;
         }
         TeleportMode mode = consumeTeleportMode(player, record.id());
-        plugin.getPresentationService().command(player, ShapedMessages.PORTAL_TELEPORT_PREPARING,
+        plugin.lifecycle().getPresentationService().command(player, ShapedMessages.PORTAL_TELEPORT_PREPARING,
                 MessageArgs.builder().untrusted("portal", shortId(record.id())).build(), FeedbackTone.INFO);
         prepareChunk(player, record, world, mode);
     }
@@ -456,13 +456,13 @@ public final class PortalNavigationService {
 
     private void offerUnsafeTeleportOwned(Player player, PortalRecord record) {
         if (!player.hasPermission(UNSAFE_TELEPORT_PERMISSION)) {
-            plugin.getPresentationService().command(player, ShapedMessages.PORTAL_NO_SAFE_LANDING,
+            plugin.lifecycle().getPresentationService().command(player, ShapedMessages.PORTAL_NO_SAFE_LANDING,
                     FeedbackTone.FAILURE);
             return;
         }
         UUID playerId = player.getUniqueId();
         UnsafeTeleportConfirmationStore.Confirmation confirmation = unsafeConfirmations.arm(playerId, record.id());
-        plugin.getPresentationService().command(player, ShapedMessages.PORTAL_UNSAFE_CONFIRMATION,
+        plugin.lifecycle().getPresentationService().command(player, ShapedMessages.PORTAL_UNSAFE_CONFIRMATION,
                 MessageArgs.builder()
                         .untrusted("portal", shortId(record.id()))
                         .trusted("seconds", UNSAFE_CONFIRMATION_SECONDS)
@@ -554,7 +554,7 @@ public final class PortalNavigationService {
             TeleportMode mode
     ) {
         if (mode == TeleportMode.UNSAFE && !player.hasPermission(UNSAFE_TELEPORT_PERMISSION)) {
-            plugin.getPresentationService().command(player, ShapedMessages.NO_PERMISSION, FeedbackTone.FAILURE);
+            plugin.lifecycle().getPresentationService().command(player, ShapedMessages.NO_PERMISSION, FeedbackTone.FAILURE);
             return;
         }
         invokeTeleport(player, destination, success -> teleportComplete(player, record, success));
@@ -643,11 +643,11 @@ public final class PortalNavigationService {
 
     private void teleportComplete(Player player, PortalRecord record, boolean success) {
         if (!success) {
-            plugin.getPresentationService().command(player, ShapedMessages.PORTAL_TELEPORT_FAILED,
+            plugin.lifecycle().getPresentationService().command(player, ShapedMessages.PORTAL_TELEPORT_FAILED,
                     FeedbackTone.FAILURE);
             return;
         }
-        plugin.getPresentationService().command(player, ShapedMessages.PORTAL_TELEPORT_SUCCESS,
+        plugin.lifecycle().getPresentationService().command(player, ShapedMessages.PORTAL_TELEPORT_SUCCESS,
                 MessageArgs.builder()
                         .untrusted("portal", shortId(record.id()))
                         .untrusted("world", record.worldName())
@@ -656,7 +656,7 @@ public final class PortalNavigationService {
 
     private void sendFailure(Player player, TextKey message) {
         FoliaScheduler.runEntity(plugin, player,
-                () -> plugin.getPresentationService().command(player, message, FeedbackTone.FAILURE));
+                () -> plugin.lifecycle().getPresentationService().command(player, message, FeedbackTone.FAILURE));
     }
 
     private static int distanceSquared(BlockPosition first, BlockPosition second) {

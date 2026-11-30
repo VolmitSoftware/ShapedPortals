@@ -2,6 +2,7 @@ package com.volmit.shapedportals.update;
 
 import art.arcane.volmlib.util.update.BukkitUpdateService;
 import com.volmit.shapedportals.ShapedPortals;
+import com.volmit.shapedportals.ShapedPortalsLifecycle;
 import com.volmit.shapedportals.config.ConfigService;
 import com.volmit.shapedportals.config.RuntimeConfig;
 import com.volmit.shapedportals.config.ShapedPortalsConfig;
@@ -22,11 +23,13 @@ class UpdateNotifierTest {
     @Test
     void registersSharedUpdatesWithLiveConfigurationAndClosesRegistration() {
         ShapedPortals plugin = mock(ShapedPortals.class);
+        ShapedPortalsLifecycle lifecycle = mock(ShapedPortalsLifecycle.class);
+        when(plugin.lifecycle()).thenReturn(lifecycle);
         ConfigService configService = mock(ConfigService.class);
         ShapedPortalsConfig config = new ShapedPortalsConfig();
         BukkitUpdateService service = mock(BukkitUpdateService.class);
         AtomicReference<BukkitUpdateService.Options> options = new AtomicReference<>();
-        when(plugin.getConfigService()).thenReturn(configService);
+        when(lifecycle.getConfigService()).thenReturn(configService);
         when(configService.runtime()).thenAnswer(ignored -> RuntimeConfig.from(config));
         try (MockedStatic<BukkitUpdateService> shared = mockStatic(BukkitUpdateService.class)) {
             shared.when(() -> BukkitUpdateService.register(eq(plugin), any())).thenAnswer(call -> {

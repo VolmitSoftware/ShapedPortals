@@ -26,19 +26,19 @@ public final class ShapedDebugContributor implements DebugDumpContributor {
             loadedWorldIds.add(world.getUID());
         }
         ShapedDebugSnapshot snapshot = new ShapedDebugSnapshot(
-                plugin.schedulerName(),
-                plugin.getConfigService().runtime().language(),
-                plugin.getLanguageService().availableLocales(),
+                plugin.lifecycle().schedulerName(),
+                plugin.lifecycle().getConfigService().runtime().language(),
+                plugin.lifecycle().getLanguageService().availableLocales(),
                 languageSourceState(),
-                plugin.getLanguageService().sourceDescription(),
-                plugin.getLanguageService().isRepositoryLocale(plugin.getConfigService().runtime().language()),
-                ShapedDebugSnapshot.ConfigState.capture(plugin.getConfigService().editableCopy()),
-                plugin.getMetricsService() != null && plugin.getMetricsService().initialized(),
-                plugin.getIntegrationService() != null && plugin.getIntegrationService().registered(),
-                plugin.getPortalRegistry().portalCount(),
-                plugin.getPortalRegistry().interiorCellCount(),
-                plugin.getPortalRegistry().allRecords(),
-                plugin.getPortalStats().snapshot(),
+                plugin.lifecycle().getLanguageService().sourceDescription(),
+                plugin.lifecycle().getLanguageService().isRepositoryLocale(plugin.lifecycle().getConfigService().runtime().language()),
+                ShapedDebugSnapshot.ConfigState.capture(plugin.lifecycle().getConfigService().editableCopy()),
+                plugin.lifecycle().getMetricsService() != null && plugin.lifecycle().getMetricsService().initialized(),
+                plugin.lifecycle().getIntegrationService() != null && plugin.lifecycle().getIntegrationService().registered(),
+                plugin.lifecycle().getPortalRegistry().portalCount(),
+                plugin.lifecycle().getPortalRegistry().interiorCellCount(),
+                plugin.lifecycle().getPortalRegistry().allRecords(),
+                plugin.lifecycle().getPortalStats().snapshot(),
                 loadedWorldIds,
                 plugin.getDataFolder().toPath()
         );
@@ -46,11 +46,11 @@ public final class ShapedDebugContributor implements DebugDumpContributor {
     }
 
     private String languageSourceState() {
-        Optional<Throwable> failure = plugin.getLanguageService().sourceFailure();
+        Optional<Throwable> failure = plugin.lifecycle().getLanguageService().sourceFailure();
         if (failure.isPresent()) {
             return "unavailable (" + failure.get().getClass().getSimpleName() + ")";
         }
-        Optional<LanguageUpstreamSync.Status> status = plugin.getLanguageService().upstreamStatus();
+        Optional<LanguageUpstreamSync.Status> status = plugin.lifecycle().getLanguageService().upstreamStatus();
         if (status.isEmpty()) {
             return "unavailable";
         }

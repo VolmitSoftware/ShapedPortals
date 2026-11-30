@@ -14,7 +14,7 @@ public final class ShapedPortalsCommandHandlers {
         @Override
         public KList<String> getPossibilities() {
             ShapedPortals plugin = JavaPlugin.getPlugin(ShapedPortals.class);
-            return new KList<>(plugin.getNavigationService().suggestions());
+            return new KList<>(plugin.lifecycle().getNavigationService().suggestions());
         }
 
         @Override

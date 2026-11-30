@@ -36,20 +36,20 @@ public final class ShapedPortalsCommands {
     @Director(name = "config", sync = true, description = "Open the complete in-game configuration editor", descriptionKey = "command.description.config")
     public void config(@Param(name = "sender", contextual = true) CommandSender sender) {
         if (!sender.hasPermission("shapedportals.config")) {
-            plugin.getPresentationService().command(sender, ShapedMessages.NO_PERMISSION, FeedbackTone.FAILURE);
+            plugin.lifecycle().getPresentationService().command(sender, ShapedMessages.NO_PERMISSION, FeedbackTone.FAILURE);
             return;
         }
         if (!(sender instanceof Player player)) {
-            plugin.getPresentationService().command(sender, ShapedMessages.PLAYER_ONLY, FeedbackTone.FAILURE);
+            plugin.lifecycle().getPresentationService().command(sender, ShapedMessages.PLAYER_ONLY, FeedbackTone.FAILURE);
             return;
         }
-        plugin.getConfigEditor().open(player);
-        plugin.getPresentationService().command(player, ShapedMessages.COMMAND_CONFIG_OPENED, FeedbackTone.SUCCESS);
+        plugin.lifecycle().getConfigEditor().open(player);
+        plugin.lifecycle().getPresentationService().command(player, ShapedMessages.COMMAND_CONFIG_OPENED, FeedbackTone.SUCCESS);
     }
 
     @Director(name = "language", sync = true, description = "Select an available {prefix} language", descriptionKey = "command.description.language")
     public void language(@Param(name = "sender", contextual = true) CommandSender sender) {
-        plugin.getLanguageSwitcher().open(sender);
+        plugin.lifecycle().getLanguageSwitcher().open(sender);
     }
 
     @Director(name = "portals", sync = true, description = "List every managed portal and its teleport shortcut", descriptionKey = "command.description.portals")
@@ -58,10 +58,10 @@ public final class ShapedPortalsCommands {
             @Param(name = "sender", contextual = true) CommandSender sender
     ) {
         if (!sender.hasPermission("shapedportals.portals")) {
-            plugin.getPresentationService().command(sender, ShapedMessages.NO_PERMISSION, FeedbackTone.FAILURE);
+            plugin.lifecycle().getPresentationService().command(sender, ShapedMessages.NO_PERMISSION, FeedbackTone.FAILURE);
             return;
         }
-        plugin.getNavigationService().list(sender, page);
+        plugin.lifecycle().getNavigationService().list(sender, page);
     }
 
     @Director(name = "teleport", aliases = {"tp"}, sync = true, description = "Teleport safely beside a managed portal or list portals when omitted", descriptionKey = "command.description.teleport")
@@ -74,26 +74,26 @@ public final class ShapedPortalsCommands {
             return;
         }
         if (!sender.hasPermission("shapedportals.teleport")) {
-            plugin.getPresentationService().command(sender, ShapedMessages.NO_PERMISSION, FeedbackTone.FAILURE);
+            plugin.lifecycle().getPresentationService().command(sender, ShapedMessages.NO_PERMISSION, FeedbackTone.FAILURE);
             return;
         }
         if (!(sender instanceof Player player)) {
-            plugin.getPresentationService().command(sender, ShapedMessages.PLAYER_ONLY, FeedbackTone.FAILURE);
+            plugin.lifecycle().getPresentationService().command(sender, ShapedMessages.PLAYER_ONLY, FeedbackTone.FAILURE);
             return;
         }
-        plugin.getNavigationService().teleport(player, portal);
+        plugin.lifecycle().getNavigationService().teleport(player, portal);
     }
 
     @Director(name = "status", sync = true, description = "Show managed portal and attempt statistics", descriptionKey = "command.description.status")
     public void status(@Param(name = "sender", contextual = true) CommandSender sender) {
-        LanguageService language = plugin.getLanguageService();
+        LanguageService language = plugin.lifecycle().getLanguageService();
         if (!sender.hasPermission("shapedportals.command")) {
-            plugin.getPresentationService().command(sender, ShapedMessages.NO_PERMISSION, FeedbackTone.FAILURE);
+            plugin.lifecycle().getPresentationService().command(sender, ShapedMessages.NO_PERMISSION, FeedbackTone.FAILURE);
             return;
         }
 
-        RuntimeConfig config = plugin.getConfigService().runtime();
-        PortalStats.Snapshot stats = plugin.getPortalStats().snapshot();
+        RuntimeConfig config = plugin.lifecycle().getConfigService().runtime();
+        PortalStats.Snapshot stats = plugin.lifecycle().getPortalStats().snapshot();
         ArrayList<String> entries = new ArrayList<>();
         entries.add(statusEntry(sender, language, ShapedMessages.STATUS_CONFIG, MessageArgs.builder()
                 .trusted("enabled", state(config.enabled()))
@@ -101,8 +101,8 @@ public final class ShapedPortalsCommands {
                 .trusted("hot_reload", state(config.hotReloadEnabled()))
                 .build()));
         entries.add(statusEntry(sender, language, ShapedMessages.STATUS_PORTALS, MessageArgs.builder()
-                .trusted("portals", plugin.getPortalRegistry().portalCount())
-                .trusted("cells", plugin.getPortalRegistry().interiorCellCount())
+                .trusted("portals", plugin.lifecycle().getPortalRegistry().portalCount())
+                .trusted("cells", plugin.lifecycle().getPortalRegistry().interiorCellCount())
                 .build()));
         entries.add(statusEntry(sender, language, ShapedMessages.STATUS_ATTEMPTS, MessageArgs.builder()
                 .trusted("attempts", stats.attempts())
@@ -110,7 +110,7 @@ public final class ShapedPortalsCommands {
                 .trusted("rejected", stats.rejected())
                 .build()));
         entries.add(statusEntry(sender, language, ShapedMessages.STATUS_COMPATIBILITY, MessageArgs.builder()
-                .untrusted("scheduler", plugin.schedulerName())
+                .untrusted("scheduler", plugin.lifecycle().schedulerName())
                 .build()));
         String title = language.render(sender,
                 ShapedMessages.STATUS_HEADER,

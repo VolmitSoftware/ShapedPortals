@@ -444,7 +444,6 @@ pluginPackaging {
         create('distribution') {
             policyName = 'ShapedPortals'
             packed = true
-            packedCompactPayload = true
             packedMaximumBootstrapClasses = 83
             // Nothing reads the pack from the outer jar; operators install the copy from build/distributions.
             packedPayloadOnlyPrefixes = ['react-api-packs/']

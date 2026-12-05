@@ -56,9 +56,11 @@
 #   {seconds}  确认时限（秒）
 #   {section}  编辑器分区
 #   {setting}  设置名称
+#   {split}  跨越多个 Folia 区域的待检查传送门数
 #   {status}  选择标记
 #   {target}  目标玩家、实体或值
 #   {type}  类型
+#   {unloaded}  位于未加载区块的待检查传送门数
 #   {updated}  语言更新中更改的消息数
 #   {url}  公开报告网址
 #   {uuid}  完整 UUID
@@ -111,6 +113,7 @@ compatibility = "{prefix}&r &7› &7&7构建：&r &fJava 25 / Bukkit 26.1-26.3&r
 config = "{prefix}&r &7› &7&7传送门创建：&r {enabled} &8|&r &7语言：&r &f{language}&r &8|&r &7热重载：&r {hot_reload}"
 header = "{prefix}&r &7› &7&7运行状态&r"
 portals = "{prefix}&r &7› &7&7受管传送门：&r &f{portals}&r &8|&r &7内部格数：&r &f{cells}&r"
+repair = "{prefix}&r &7› &7&7等待中的修复检查：&r &f{unloaded}&r &7位于未加载区块&r &8|&r &f{split}&r &7跨越多个 Folia 区域&r"
 
 [director.help]
 category = "命令类别"

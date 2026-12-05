@@ -57,9 +57,11 @@
 #   {seconds}  חלון האישור
 #   {section}  מקטע בעורך השפה
 #   {setting}  שם ההגדרה
+#   {split}  פורטלים ממתינים החוצים אזורי Folia
 #   {status}  סימן הבחירה
 #   {target}  יעד בחירת השפה
 #   {type}  סוג הפרמטר או סוג הפורטל
+#   {unloaded}  פורטלים ממתינים בצ'אנקים שאינם טעונים
 #   {updated}  הודעות ששונו בעדכון שפה
 #   {url}  כתובת הדוח הציבורית
 #   {uuid}  ה-UUID המלא של הפורטל
@@ -104,6 +106,7 @@ failed = "{prefix}&r &7› &7&cלא ניתן ליצור את דוח האבחון
 header = "{prefix}&r &7› &7&7זמן ריצה&r"
 config = "{prefix}&r &7› &7&7יצירה:&r {enabled} &8|&r &7שפה:&r &f{language}&r &8|&r &7טעינה חמה:&r {hot_reload}"
 portals = "{prefix}&r &7› &7&7פורטלים מנוהלים:&r &f{portals}&r &8|&r &7תאים פנימיים:&r &f{cells}&r"
+repair = "{prefix}&r &7› &7&7בדיקות תיקון ממתינות:&r &f{unloaded}&r &7בצ'אנקים שאינם טעונים&r &8|&r &f{split}&r &7חוצות אזורי Folia&r"
 attempts = "{prefix}&r &7› &7&7ניסיונות:&r &f{attempts}&r &8|&r &7נוצרו:&r &a{created}&r &8|&r &7נדחו:&r &c{rejected}&r"
 compatibility = "{prefix}&r &7› &7&7תוצר בנייה:&r &fJava 25 / Bukkit 26.1-26.3&r &8|&r &7מתזמן:&r &f{scheduler}&r"
 

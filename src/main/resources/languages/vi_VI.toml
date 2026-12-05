@@ -56,9 +56,11 @@
 #   {seconds}  Thời hạn xác nhận (giây)
 #   {section}  Mục của trình chỉnh sửa ngôn ngữ
 #   {setting}  Tên cài đặt
+#   {split}  Cổng đang chờ trải qua nhiều vùng Folia
 #   {status}  Dấu chọn
 #   {target}  Đối tượng của lựa chọn ngôn ngữ
 #   {type}  Kiểu tham số hoặc loại cổng
+#   {unloaded}  Cổng đang chờ trong chunk chưa tải
 #   {updated}  Thông báo được thay đổi bởi bản cập nhật ngôn ngữ
 #   {url}  URL công khai của báo cáo
 #   {uuid}  UUID đầy đủ của cổng
@@ -103,6 +105,7 @@ failed = "{prefix}&r &7› &7&cKhông thể tạo báo cáo chẩn đoán. Xem b
 header = "{prefix}&r &7› &7&7Thời gian chạy&r"
 config = "{prefix}&r &7› &7&7Tạo cổng:&r {enabled} &8|&r &7Ngôn ngữ:&r &f{language}&r &8|&r &7Tải lại tức thời:&r {hot_reload}"
 portals = "{prefix}&r &7› &7&7Cổng được quản lý:&r &f{portals}&r &8|&r &7Ô bên trong:&r &f{cells}&r"
+repair = "{prefix}&r &7› &7&7Kiểm tra sửa chữa đang chờ:&r &f{unloaded}&r &7trong chunk chưa tải&r &8|&r &f{split}&r &7trải qua nhiều vùng Folia&r"
 attempts = "{prefix}&r &7› &7&7Số lần thử:&r &f{attempts}&r &8|&r &7Đã tạo:&r &a{created}&r &8|&r &7Bị từ chối:&r &c{rejected}&r"
 compatibility = "{prefix}&r &7› &7&7Bản dựng:&r &fJava 25 / Bukkit 26.1-26.3&r &8|&r &7Bộ lập lịch:&r &f{scheduler}&r"
 

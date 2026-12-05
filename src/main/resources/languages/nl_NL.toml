@@ -56,9 +56,11 @@
 #   {seconds}  Bevestigingstermijn in seconden
 #   {section}  Onderdeel van de taaleditor
 #   {setting}  Instellingsnaam
+#   {split}  Wachtende portalen verspreid over Folia-regio's
 #   {status}  Selectiemarkering
 #   {target}  Doel van de taalkeuze
 #   {type}  Parametertype of portaaltype
+#   {unloaded}  Wachtende portalen in niet-geladen chunks
 #   {updated}  Berichten gewijzigd door een taalupdate
 #   {url}  Openbare rapport-URL
 #   {uuid}  Volledige portaal-UUID
@@ -103,6 +105,7 @@ failed = "{prefix}&r &7› &7&cHet diagnoserapport kon niet worden gemaakt. Beki
 header = "{prefix}&r &7› &7&7Runtime&r"
 config = "{prefix}&r &7› &7&7Aanmaken:&r {enabled} &8|&r &7Taal:&r &f{language}&r &8|&r &7Automatisch herladen:&r {hot_reload}"
 portals = "{prefix}&r &7› &7&7Beheerde portalen:&r &f{portals}&r &8|&r &7Binnencellen:&r &f{cells}&r"
+repair = "{prefix}&r &7› &7&7Wachtende reparatiecontroles:&r &f{unloaded}&r &7in niet-geladen chunks&r &8|&r &f{split}&r &7verspreid over Folia-regio's&r"
 attempts = "{prefix}&r &7› &7&7Pogingen:&r &f{attempts}&r &8|&r &7Aangemaakt:&r &a{created}&r &8|&r &7Geweigerd:&r &c{rejected}&r"
 compatibility = "{prefix}&r &7› &7&7Artefact:&r &fJava 25 / Bukkit 26.1-26.3&r &8|&r &7Planner:&r &f{scheduler}&r"
 

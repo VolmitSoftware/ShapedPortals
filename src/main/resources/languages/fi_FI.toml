@@ -57,9 +57,11 @@
 #   {seconds}  Vahvistusaika
 #   {section}  Kielimuokkaimen osio
 #   {setting}  Asetuksen nimi
+#   {split}  Odottavat portaalit usean Folia-alueen välillä
 #   {status}  Valintamerkki
 #   {target}  Kielivalinnan kohde
 #   {type}  Parametrin tai portaalin tyyppi
+#   {unloaded}  Odottavat portaalit lataamattomissa chunkeissa
 #   {updated}  Kielipäivityksen muuttamat viestit
 #   {url}  Raportin julkinen URL
 #   {uuid}  Portaalin täysi UUID
@@ -104,6 +106,7 @@ failed = "{prefix}&r &7› &7&cDiagnostiikkaraporttia ei voitu luoda. Katso lis�
 header = "{prefix}&r &7› &7&7Ajonaikainen tila&r"
 config = "{prefix}&r &7› &7&7Luonti:&r {enabled} &8|&r &7Kieli:&r &f{language}&r &8|&r &7Automaattinen lataus:&r {hot_reload}"
 portals = "{prefix}&r &7› &7&7Hallinnoidut portaalit:&r &f{portals}&r &8|&r &7Sisäsolut:&r &f{cells}&r"
+repair = "{prefix}&r &7› &7&7Odottavat korjaustarkistukset:&r &f{unloaded}&r &7lataamattomissa chunkeissa&r &8|&r &f{split}&r &7usean Folia-alueen välillä&r"
 attempts = "{prefix}&r &7› &7&7Yritykset:&r &f{attempts}&r &8|&r &7Luotu:&r &a{created}&r &8|&r &7Hylätty:&r &c{rejected}&r"
 compatibility = "{prefix}&r &7› &7&7Artefakti:&r &fJava 25 / Bukkit 26.1-26.3&r &8|&r &7Ajastin:&r &f{scheduler}&r"
 

@@ -56,9 +56,11 @@
 #   {seconds}  Bestätigungszeitraum in Sekunden
 #   {section}  Abschnitt des Spracheditors
 #   {setting}  Name der Einstellung
+#   {split}  Wartende Portale über mehrere Folia-Regionen
 #   {status}  Auswahlmarkierung
 #   {target}  Ziel der Sprachauswahl
 #   {type}  Parametertyp oder Portaltyp
+#   {unloaded}  Wartende Portale in ungeladenen Chunks
 #   {updated}  Durch eine Sprachaktualisierung geänderte Nachrichten
 #   {url}  Öffentliche Berichts-URL
 #   {uuid}  Vollständige Portal-UUID
@@ -103,6 +105,7 @@ failed = "{prefix}&r &7› &7&cDer Diagnosebericht konnte nicht erstellt werden.
 header = "{prefix}&r &7› &7&7Laufzeit&r"
 config = "{prefix}&r &7› &7&7Erstellung:&r {enabled} &8|&r &7Sprache:&r &f{language}&r &8|&r &7Automatisches Neuladen:&r {hot_reload}"
 portals = "{prefix}&r &7› &7&7Verwaltete Portale:&r &f{portals}&r &8|&r &7Innenzellen:&r &f{cells}&r"
+repair = "{prefix}&r &7› &7&7Wartende Reparaturprüfungen:&r &f{unloaded}&r &7in ungeladenen Chunks&r &8|&r &f{split}&r &7über Folia-Regionen verteilt&r"
 attempts = "{prefix}&r &7› &7&7Versuche:&r &f{attempts}&r &8|&r &7Erstellt:&r &a{created}&r &8|&r &7Abgelehnt:&r &c{rejected}&r"
 compatibility = "{prefix}&r &7› &7&7Artefakt:&r &fJava 25 / Bukkit 26.1-26.3&r &8|&r &7Scheduler:&r &f{scheduler}&r"
 

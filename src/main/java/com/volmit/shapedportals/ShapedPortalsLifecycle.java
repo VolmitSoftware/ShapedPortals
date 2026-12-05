@@ -277,6 +277,10 @@ public final class ShapedPortalsLifecycle {
         return portalRegistry;
     }
 
+    public PortalIntegrityService getIntegrityService() {
+        return integrityService;
+    }
+
     public PortalStats getPortalStats() {
         return portalStats;
     }

@@ -56,9 +56,11 @@
 #   {seconds}  확인 제한 시간(초)
 #   {section}  언어 편집기 섹션
 #   {setting}  설정 이름
+#   {split}  여러 Folia 지역에 걸친 대기 중인 차원문 수
 #   {status}  선택 표시
 #   {target}  언어 선택 대상
 #   {type}  매개변수 형식 또는 차원문 유형
+#   {unloaded}  로드되지 않은 청크에 있는 대기 중인 차원문 수
 #   {updated}  언어 업데이트로 변경된 메시지
 #   {url}  공개 보고서 URL
 #   {uuid}  차원문 전체 UUID
@@ -111,6 +113,7 @@ compatibility = "{prefix}&r &7› &7&7빌드:&r &fJava 25 / Bukkit 26.1-26.3&r &
 config = "{prefix}&r &7› &7&7차원문 생성:&r {enabled} &8|&r &7언어:&r &f{language}&r &8|&r &7핫 리로드:&r {hot_reload}"
 header = "{prefix}&r &7› &7&7런타임&r"
 portals = "{prefix}&r &7› &7&7관리 대상 차원문:&r &f{portals}&r &8|&r &7내부 칸:&r &f{cells}&r"
+repair = "{prefix}&r &7› &7&7대기 중인 복구 검사:&r &f{unloaded}&r &7로드되지 않은 청크&r &8|&r &f{split}&r &7여러 Folia 지역에 걸침&r"
 
 [director.help]
 category = "명령어 카테고리"

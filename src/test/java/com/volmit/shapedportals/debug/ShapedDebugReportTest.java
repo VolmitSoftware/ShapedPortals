@@ -3,6 +3,7 @@ package com.volmit.shapedportals.debug;
 import com.volmit.shapedportals.config.ShapedPortalsConfig;
 import com.volmit.shapedportals.geometry.PortalAxis;
 import com.volmit.shapedportals.portal.BlockPosition;
+import com.volmit.shapedportals.portal.PortalIntegrityService;
 import com.volmit.shapedportals.portal.PortalRecord;
 import com.volmit.shapedportals.portal.PortalStats;
 import org.bukkit.Material;
@@ -63,6 +64,7 @@ final class ShapedDebugReportTest {
                         PortalStats.RejectionReason.OPEN_FRAME, 4L,
                         PortalStats.RejectionReason.EVENT_CANCELLED, 2L
                 )),
+                new PortalIntegrityService.DeferredChecks(3, List.of(portal.id())),
                 Set.of(portal.worldId()),
                 directory
         );
@@ -82,6 +84,9 @@ final class ShapedDebugReportTest {
         assertThat(report)
                 .contains("Managed portals: 4")
                 .contains("Creation attempts: 10")
+                .contains("Repair checks waiting for unloaded chunks: 3")
+                .contains("Repair checks across Folia regions: 1")
+                .contains("Portal across Folia regions: 00000000-0000-0000-0000-000000000001")
                 .contains("Rejected open frame: 4")
                 .contains("Rejected event cancelled: 2")
                 .contains("Language catalog: ready")

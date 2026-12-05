@@ -56,9 +56,11 @@
 #   {seconds}  確認時限（秒）
 #   {section}  編輯器區段
 #   {setting}  設定名稱
+#   {split}  跨越多個 Folia 區域的待檢查傳送門數
 #   {status}  選取標記
 #   {target}  目標玩家、實體或值
 #   {type}  類型
+#   {unloaded}  位於未載入區塊的待檢查傳送門數
 #   {updated}  語言更新中變更的訊息數
 #   {url}  公開報告網址
 #   {uuid}  完整 UUID
@@ -111,6 +113,7 @@ compatibility = "{prefix}&r &7› &7&7建置：&r &fJava 25 / Bukkit 26.1-26.3&r
 config = "{prefix}&r &7› &7&7傳送門建立：&r {enabled} &8|&r &7語言：&r &f{language}&r &8|&r &7熱重載：&r {hot_reload}"
 header = "{prefix}&r &7› &7&7執行狀態&r"
 portals = "{prefix}&r &7› &7&7受管傳送門：&r &f{portals}&r &8|&r &7內部格數：&r &f{cells}&r"
+repair = "{prefix}&r &7› &7&7等待中的修復檢查：&r &f{unloaded}&r &7位於未載入區塊&r &8|&r &f{split}&r &7跨越多個 Folia 區域&r"
 
 [director.help]
 category = "指令類別"

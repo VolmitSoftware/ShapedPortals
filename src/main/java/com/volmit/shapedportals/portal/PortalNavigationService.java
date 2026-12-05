@@ -5,6 +5,7 @@ import art.arcane.volmlib.util.localization.MessageArgs;
 import art.arcane.volmlib.util.localization.TextKey;
 import art.arcane.volmlib.util.plugin.ComponentText;
 import art.arcane.volmlib.util.scheduling.FoliaScheduler;
+import art.arcane.volmlib.util.scheduling.WorldChunks;
 import com.volmit.shapedportals.ShapedPortals;
 import com.volmit.shapedportals.config.ConfigService;
 import com.volmit.shapedportals.geometry.PortalAxis;
@@ -36,7 +37,6 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
-import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionStage;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
@@ -59,6 +59,12 @@ public final class PortalNavigationService {
             .thenComparingInt(record -> record.anchor().z())
             .thenComparingLong(PortalRecord::createdAtEpochMillis)
             .thenComparing(PortalRecord::id);
+    private static final ClassValue<AsyncTeleport> ASYNC_TELEPORT = new ClassValue<>() {
+        @Override
+        protected AsyncTeleport computeValue(Class<?> type) {
+            return resolveAsyncTeleport(type);
+        }
+    };
 
     private final ShapedPortals plugin;
     private final ConfigService configService;
@@ -273,63 +279,31 @@ public final class PortalNavigationService {
     }
 
     private void prepareChunk(Player player, PortalRecord requested, World world, TeleportMode mode) {
-        CompletionStage<?> future = loadChunkAsync(world, requested.anchor().chunkX(), requested.anchor().chunkZ());
-        if (future == null) {
-            scheduleInspection(player, requested, world, mode, true);
-            return;
-        }
-        future.whenComplete((ignored, failure) -> {
-            if (failure != null) {
-                plugin.getLogger().log(Level.WARNING, "Unable to prepare portal destination chunk for "
-                        + requested.id(), failure);
-                sendFailure(player, ShapedMessages.PORTAL_DESTINATION_UNAVAILABLE);
-                return;
-            }
-            scheduleInspection(player, requested, world, mode, false);
-        });
+        WorldChunks.load(plugin, world, requested.anchor().chunkX(), requested.anchor().chunkZ(), true)
+                .whenComplete((ignored, failure) -> {
+                    if (failure != null) {
+                        plugin.getLogger().log(Level.WARNING, "Unable to prepare portal destination chunk for "
+                                + requested.id(), failure);
+                        sendFailure(player, ShapedMessages.PORTAL_DESTINATION_UNAVAILABLE);
+                        return;
+                    }
+                    scheduleInspection(player, requested, world, mode);
+                });
     }
 
-    private CompletionStage<?> loadChunkAsync(World world, int chunkX, int chunkZ) {
-        try {
-            Method method = world.getClass().getMethod("getChunkAtAsync", int.class, int.class, boolean.class);
-            Object result = method.invoke(world, chunkX, chunkZ, true);
-            return result instanceof CompletionStage<?> stage ? stage : null;
-        } catch (NoSuchMethodException | SecurityException ignored) {
-            return null;
-        } catch (IllegalAccessException | InvocationTargetException exception) {
-            plugin.getLogger().log(Level.WARNING, "Unable to request asynchronous portal chunk preparation", exception);
-            return CompletableFuture.failedFuture(exception);
-        }
-    }
-
-    private void scheduleInspection(
-            Player player,
-            PortalRecord requested,
-            World world,
-            TeleportMode mode,
-            boolean loadSynchronously
-    ) {
+    private void scheduleInspection(Player player, PortalRecord requested, World world, TeleportMode mode) {
         boolean scheduled = FoliaScheduler.runRegion(plugin, world, requested.anchor().chunkX(), requested.anchor().chunkZ(),
-                () -> inspectAndTeleport(player, requested, world, mode, loadSynchronously));
+                () -> inspectAndTeleport(player, requested, world, mode));
         if (!scheduled) {
             sendFailure(player, ShapedMessages.PORTAL_DESTINATION_UNAVAILABLE);
         }
     }
 
-    private void inspectAndTeleport(
-            Player player,
-            PortalRecord requested,
-            World world,
-            TeleportMode mode,
-            boolean loadSynchronously
-    ) {
+    private void inspectAndTeleport(Player player, PortalRecord requested, World world, TeleportMode mode) {
         PortalRecord current = registry.get(requested.id());
         if (current == null) {
             sendFailure(player, ShapedMessages.PORTAL_REMOVED);
             return;
-        }
-        if (loadSynchronously) {
-            world.getChunkAt(current.anchor().chunkX(), current.anchor().chunkZ());
         }
         if (!isActivePortal(world, current)) {
             integrity.markDirty(current.id(), 1L);
@@ -357,19 +331,14 @@ public final class PortalNavigationService {
             return;
         }
         LandingChunk chunk = chunks.get(index);
-        CompletionStage<?> future = loadChunkAsync(world, chunk.x(), chunk.z());
-        if (future == null) {
-            scheduleLandingInspection(player, record, world, chunks, index, destinationFailure, mode, true);
-            return;
-        }
-        future.whenComplete((ignored, failure) -> {
+        WorldChunks.load(plugin, world, chunk.x(), chunk.z(), true).whenComplete((ignored, failure) -> {
             if (failure != null) {
                 plugin.getLogger().log(Level.WARNING, "Unable to prepare landing chunk for portal " + record.id(),
                         failure);
                 inspectLandingChunk(player, record, world, chunks, index + 1, true, mode);
                 return;
             }
-            scheduleLandingInspection(player, record, world, chunks, index, destinationFailure, mode, false);
+            scheduleLandingInspection(player, record, world, chunks, index, destinationFailure, mode);
         });
     }
 
@@ -380,13 +349,11 @@ public final class PortalNavigationService {
             List<LandingChunk> chunks,
             int index,
             boolean destinationFailure,
-            TeleportMode mode,
-            boolean loadSynchronously
+            TeleportMode mode
     ) {
         LandingChunk chunk = chunks.get(index);
         boolean scheduled = FoliaScheduler.runRegion(plugin, world, chunk.x(), chunk.z(),
-                () -> inspectLandingChunkOwned(player, record, world, chunks, index,
-                        destinationFailure, mode, loadSynchronously));
+                () -> inspectLandingChunkOwned(player, record, world, chunks, index, destinationFailure, mode));
         if (!scheduled) {
             inspectLandingChunk(player, record, world, chunks, index + 1, true, mode);
         }
@@ -399,8 +366,7 @@ public final class PortalNavigationService {
             List<LandingChunk> chunks,
             int index,
             boolean destinationFailure,
-            TeleportMode mode,
-            boolean loadSynchronously
+            TeleportMode mode
     ) {
         PortalRecord current = registry.get(record.id());
         if (current == null) {
@@ -410,9 +376,6 @@ public final class PortalNavigationService {
         LandingChunk chunk = chunks.get(index);
         Location destination;
         try {
-            if (loadSynchronously) {
-                world.getChunkAt(chunk.x(), chunk.z());
-            }
             destination = safeDestination(world, chunk.candidates());
         } catch (RuntimeException exception) {
             plugin.getLogger().log(Level.WARNING, "Unable to inspect landing chunk for portal " + record.id(),
@@ -483,50 +446,31 @@ public final class PortalNavigationService {
             sendFailure(player, ShapedMessages.PORTAL_NO_SAFE_LANDING);
             return;
         }
-        CompletionStage<?> future = loadChunkAsync(world, candidate.chunkX(), candidate.chunkZ());
-        if (future == null) {
-            scheduleUnsafeInspection(player, record, world, candidate, true);
-            return;
-        }
-        future.whenComplete((ignored, failure) -> {
-            if (failure != null) {
-                plugin.getLogger().log(Level.WARNING, "Unable to prepare unsafe landing chunk for portal "
-                        + record.id(), failure);
-                sendFailure(player, ShapedMessages.PORTAL_DESTINATION_UNAVAILABLE);
-                return;
-            }
-            scheduleUnsafeInspection(player, record, world, candidate, false);
-        });
+        WorldChunks.load(plugin, world, candidate.chunkX(), candidate.chunkZ(), true)
+                .whenComplete((ignored, failure) -> {
+                    if (failure != null) {
+                        plugin.getLogger().log(Level.WARNING, "Unable to prepare unsafe landing chunk for portal "
+                                + record.id(), failure);
+                        sendFailure(player, ShapedMessages.PORTAL_DESTINATION_UNAVAILABLE);
+                        return;
+                    }
+                    scheduleUnsafeInspection(player, record, world, candidate);
+                });
     }
 
-    private void scheduleUnsafeInspection(
-            Player player,
-            PortalRecord record,
-            World world,
-            BlockPosition candidate,
-            boolean loadSynchronously
-    ) {
+    private void scheduleUnsafeInspection(Player player, PortalRecord record, World world, BlockPosition candidate) {
         boolean scheduled = FoliaScheduler.runRegion(plugin, world, candidate.chunkX(), candidate.chunkZ(),
-                () -> inspectUnsafeDestinationOwned(player, record, world, candidate, loadSynchronously));
+                () -> inspectUnsafeDestinationOwned(player, record, world, candidate));
         if (!scheduled) {
             sendFailure(player, ShapedMessages.PORTAL_DESTINATION_UNAVAILABLE);
         }
     }
 
-    private void inspectUnsafeDestinationOwned(
-            Player player,
-            PortalRecord record,
-            World world,
-            BlockPosition candidate,
-            boolean loadSynchronously
-    ) {
+    private void inspectUnsafeDestinationOwned(Player player, PortalRecord record, World world, BlockPosition candidate) {
         PortalRecord current = registry.get(record.id());
         if (current == null) {
             sendFailure(player, ShapedMessages.PORTAL_REMOVED);
             return;
-        }
-        if (loadSynchronously) {
-            world.getChunkAt(candidate.chunkX(), candidate.chunkZ());
         }
         Location destination = new Location(world,
                 candidate.x() + 0.5D, candidate.y(), candidate.z() + 0.5D);
@@ -600,7 +544,7 @@ public final class PortalNavigationService {
     }
 
     private void invokeTeleport(Player player, Location destination, Consumer<Boolean> completion) {
-        Method method = resolveAsyncTeleport(player);
+        Method method = ASYNC_TELEPORT.get(player.getClass()).method();
         if (method == null) {
             completion.accept(player.teleport(destination, PlayerTeleportEvent.TeleportCause.COMMAND));
             return;
@@ -628,17 +572,20 @@ public final class PortalNavigationService {
         }
     }
 
-    private Method resolveAsyncTeleport(Player player) {
+    private static AsyncTeleport resolveAsyncTeleport(Class<?> type) {
         try {
-            return player.getClass().getMethod("teleportAsync", Location.class,
-                    PlayerTeleportEvent.TeleportCause.class);
+            return new AsyncTeleport(type.getMethod("teleportAsync", Location.class,
+                    PlayerTeleportEvent.TeleportCause.class));
         } catch (NoSuchMethodException | SecurityException ignored) {
         }
         try {
-            return player.getClass().getMethod("teleportAsync", Location.class);
+            return new AsyncTeleport(type.getMethod("teleportAsync", Location.class));
         } catch (NoSuchMethodException | SecurityException ignored) {
-            return null;
+            return new AsyncTeleport(null);
         }
+    }
+
+    private record AsyncTeleport(Method method) {
     }
 
     private void teleportComplete(Player player, PortalRecord record, boolean success) {

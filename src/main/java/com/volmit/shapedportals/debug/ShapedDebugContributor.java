@@ -39,6 +39,7 @@ public final class ShapedDebugContributor implements DebugDumpContributor {
                 plugin.lifecycle().getPortalRegistry().interiorCellCount(),
                 plugin.lifecycle().getPortalRegistry().allRecords(),
                 plugin.lifecycle().getPortalStats().snapshot(),
+                plugin.lifecycle().getIntegrityService().deferredChecks(),
                 loadedWorldIds,
                 plugin.getDataFolder().toPath()
         );

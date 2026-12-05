@@ -45,6 +45,11 @@ final class ShapedDebugReport {
         value(report, "Language service", "active");
         value(report, "Portal registry", "active");
         value(report, "Integrity service", snapshot.config().integrityEnabled() ? "enabled" : "disabled");
+        value(report, "Repair checks waiting for unloaded chunks", snapshot.deferredChecks().unloadedChunks());
+        value(report, "Repair checks across Folia regions", snapshot.deferredChecks().splitRegions().size());
+        for (UUID portalId : snapshot.deferredChecks().splitRegions()) {
+            value(report, "Portal across Folia regions", portalId);
+        }
         value(report, "Hot reload service", snapshot.config().hotReloadEnabled() ? "enabled" : "disabled");
         value(report, "Debug uploads", snapshot.config().uploadEnabled() ? "enabled" : "disabled");
         value(report, "bStats setting", snapshot.config().metricsEnabled() ? "enabled" : "disabled");

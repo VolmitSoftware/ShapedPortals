@@ -38,6 +38,7 @@ public final class ShapedMessages {
     public static final TextKey STATUS_HEADER = prefixed("command.status.header", "&7Runtime&r");
     public static final TextKey STATUS_CONFIG = prefixed("command.status.config", "&7Creation:&r {enabled} &8|&r &7Language:&r &f{language}&r &8|&r &7Hot reload:&r {hot_reload}");
     public static final TextKey STATUS_PORTALS = prefixed("command.status.portals", "&7Managed portals:&r &f{portals}&r &8|&r &7Interior cells:&r &f{cells}&r");
+    public static final TextKey STATUS_REPAIR = prefixed("command.status.repair", "&7Repair checks waiting:&r &f{unloaded}&r &7in unloaded chunks&r &8|&r &f{split}&r &7across Folia regions&r");
     public static final TextKey STATUS_ATTEMPTS = prefixed("command.status.attempts", "&7Attempts:&r &f{attempts}&r &8|&r &7Created:&r &a{created}&r &8|&r &7Rejected:&r &c{rejected}&r");
     public static final TextKey STATUS_COMPATIBILITY = prefixed("command.status.compatibility", "&7Artifact:&r &fJava 25 / Bukkit 26.1-26.3&r &8|&r &7Scheduler:&r &f{scheduler}&r");
 
@@ -234,7 +235,7 @@ public final class ShapedMessages {
                 COMMAND_CONFIG_OPENED, COMMAND_FAILED,
                 CONFIG_SAVED, CONFIG_SAVE_FAILED, DEBUG_STARTED, DEBUG_BUSY, DEBUG_SAVED, DEBUG_UPLOADED,
                 DEBUG_LINK_HOVER, DEBUG_UPLOAD_FAILED, DEBUG_FAILED, STATUS_HEADER, STATUS_CONFIG, STATUS_PORTALS,
-                STATUS_ATTEMPTS, STATUS_COMPATIBILITY, PORTAL_NETHER_CREATED, PORTAL_END_CREATED,
+                STATUS_REPAIR, STATUS_ATTEMPTS, STATUS_COMPATIBILITY, PORTAL_NETHER_CREATED, PORTAL_END_CREATED,
                 PORTAL_NETHER_TITLE, PORTAL_END_TITLE,
                 PORTAL_FAILED_CROSS_REGION, PORTAL_FAILED_TOO_LARGE, PORTAL_FAILED_TOO_WIDE,
                 PORTAL_FAILED_TOO_TALL, PORTAL_FAILED_TOO_SMALL, PORTAL_FAILED_AMBIGUOUS_AXIS,

@@ -10,6 +10,7 @@ import com.volmit.shapedportals.ShapedPortals;
 import com.volmit.shapedportals.config.RuntimeConfig;
 import com.volmit.shapedportals.localization.LanguageService;
 import com.volmit.shapedportals.localization.ShapedMessages;
+import com.volmit.shapedportals.portal.PortalIntegrityService;
 import com.volmit.shapedportals.portal.PortalStats;
 import com.volmit.shapedportals.presentation.ChatMenuStyle;
 import com.volmit.shapedportals.presentation.FeedbackTone;
@@ -103,6 +104,11 @@ public final class ShapedPortalsCommands {
         entries.add(statusEntry(sender, language, ShapedMessages.STATUS_PORTALS, MessageArgs.builder()
                 .trusted("portals", plugin.lifecycle().getPortalRegistry().portalCount())
                 .trusted("cells", plugin.lifecycle().getPortalRegistry().interiorCellCount())
+                .build()));
+        PortalIntegrityService.DeferredChecks deferred = plugin.lifecycle().getIntegrityService().deferredChecks();
+        entries.add(statusEntry(sender, language, ShapedMessages.STATUS_REPAIR, MessageArgs.builder()
+                .trusted("unloaded", deferred.unloadedChunks())
+                .trusted("split", deferred.splitRegions().size())
                 .build()));
         entries.add(statusEntry(sender, language, ShapedMessages.STATUS_ATTEMPTS, MessageArgs.builder()
                 .trusted("attempts", stats.attempts())

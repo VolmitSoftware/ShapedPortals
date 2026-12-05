@@ -1,6 +1,7 @@
 package com.volmit.shapedportals.debug;
 
 import com.volmit.shapedportals.config.ShapedPortalsConfig;
+import com.volmit.shapedportals.portal.PortalIntegrityService;
 import com.volmit.shapedportals.portal.PortalRecord;
 import com.volmit.shapedportals.portal.PortalStats;
 
@@ -27,6 +28,7 @@ record ShapedDebugSnapshot(
         int interiorCells,
         List<PortalRecord> portalRecords,
         PortalStats.Snapshot portalStats,
+        PortalIntegrityService.DeferredChecks deferredChecks,
         Set<UUID> loadedWorldIds,
         Path dataDirectory
 ) {

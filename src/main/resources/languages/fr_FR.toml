@@ -56,9 +56,11 @@
 #   {seconds}  Délai de confirmation en secondes
 #   {section}  Section de l’éditeur de langue
 #   {setting}  Nom du réglage
+#   {split}  Portails en attente à cheval sur plusieurs régions Folia
 #   {status}  Marqueur de sélection
 #   {target}  Cible de la sélection de langue
 #   {type}  Type de paramètre ou de portail
+#   {unloaded}  Portails en attente dans des chunks non chargés
 #   {updated}  Messages modifiés par une mise à jour de langue
 #   {url}  URL publique du rapport
 #   {uuid}  UUID complet du portail
@@ -103,6 +105,7 @@ failed = "{prefix}&r &7› &7&cLe rapport de diagnostic n’a pas pu être cré�
 header = "{prefix}&r &7› &7&7État d’exécution&r"
 config = "{prefix}&r &7› &7&7Création :&r {enabled} &8|&r &7Langue :&r &f{language}&r &8|&r &7Rechargement automatique :&r {hot_reload}"
 portals = "{prefix}&r &7› &7&7Portails gérés :&r &f{portals}&r &8|&r &7Cellules intérieures :&r &f{cells}&r"
+repair = "{prefix}&r &7› &7&7Vérifications de réparation en attente :&r &f{unloaded}&r &7dans des chunks non chargés&r &8|&r &f{split}&r &7à cheval sur plusieurs régions Folia&r"
 attempts = "{prefix}&r &7› &7&7Tentatives :&r &f{attempts}&r &8|&r &7Créés :&r &a{created}&r &8|&r &7Refusés :&r &c{rejected}&r"
 compatibility = "{prefix}&r &7› &7&7Artefact :&r &fJava 25 / Bukkit 26.1-26.3&r &8|&r &7Planificateur :&r &f{scheduler}&r"
 

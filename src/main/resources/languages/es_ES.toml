@@ -56,9 +56,11 @@
 #   {seconds}  plazo de confirmación en segundos
 #   {section}  Sección del editor
 #   {setting}  ajuste
+#   {split}  portales pendientes repartidos entre regiones de Folia
 #   {status}  marca de selección
 #   {target}  Jugador, entidad o valor de destino
 #   {type}  tipo
+#   {unloaded}  portales pendientes en chunks sin cargar
 #   {updated}  Mensajes cambiados por una actualización de idioma
 #   {url}  URL pública
 #   {uuid}  UUID completo
@@ -103,6 +105,7 @@ failed = "{prefix}&r &7› &7&cNo se pudo crear el informe de diagnóstico. Cons
 header = "{prefix}&r &7› &7&7Estado de ejecución&r"
 config = "{prefix}&r &7› &7&7Creación:&r {enabled} &8|&r &7Idioma:&r &f{language}&r &8|&r &7Recarga automática:&r {hot_reload}"
 portals = "{prefix}&r &7› &7&7Portales gestionados:&r &f{portals}&r &8|&r &7Celdas interiores:&r &f{cells}&r"
+repair = "{prefix}&r &7› &7&7Comprobaciones de reparación pendientes:&r &f{unloaded}&r &7en chunks sin cargar&r &8|&r &f{split}&r &7repartidas entre regiones de Folia&r"
 attempts = "{prefix}&r &7› &7&7Intentos:&r &f{attempts}&r &8|&r &7Creados:&r &a{created}&r &8|&r &7Rechazados:&r &c{rejected}&r"
 compatibility = "{prefix}&r &7› &7&7Artefacto:&r &fJava 25 / Bukkit 26.1-26.3&r &8|&r &7Planificador:&r &f{scheduler}&r"
 

@@ -16,10 +16,12 @@ import org.bukkit.block.data.type.EndPortalFrame;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Predicate;
 import java.util.logging.Level;
 
 public final class PortalIntegrityService {
@@ -27,6 +29,7 @@ public final class PortalIntegrityService {
     private final ConfigService configService;
     private final PortalRegistry registry;
     private final Set<UUID> pending = ConcurrentHashMap.newKeySet();
+    private final Map<UUID, Deferral> deferred = new ConcurrentHashMap<>();
     private final AtomicInteger cursor = new AtomicInteger();
     private SchedulerUtils.TaskHandle sweepTask;
     private long accumulatedTicks;
@@ -46,6 +49,7 @@ public final class PortalIntegrityService {
             sweepTask.cancel();
         }
         pending.clear();
+        deferred.clear();
     }
 
     public void markDirty(Set<UUID> portalIds, long delayTicks) {
@@ -82,6 +86,7 @@ public final class PortalIntegrityService {
         RuntimeConfig config = configService.runtime();
         if (!config.integrityEnabled()) {
             accumulatedTicks = 0L;
+            deferred.clear();
             return;
         }
         accumulatedTicks += 20L;
@@ -108,9 +113,15 @@ public final class PortalIntegrityService {
             return;
         }
         World world = Bukkit.getWorld(record.worldId());
-        if (world == null || !allChunksLoadedAndOwned(world, record)) {
+        if (world == null) {
             return;
         }
+        Deferral deferral = deferral(world, record);
+        if (deferral != null) {
+            deferred.put(record.id(), deferral);
+            return;
+        }
+        deferred.remove(record.id());
         if (WormholesIntegration.owns(world, record.interior())) {
             if (WormholesIntegration.submit(world, record.interior(), record.axis(), null)
                     == WormholesIntegration.Result.ACCEPTED) {
@@ -201,16 +212,47 @@ public final class PortalIntegrityService {
         }
     }
 
-    private boolean allChunksLoadedAndOwned(World world, PortalRecord record) {
-        for (ChunkKey chunk : record.chunks()) {
-            if (!world.isChunkLoaded(chunk.x(), chunk.z())) {
-                return false;
-            }
-            if (FoliaScheduler.isFoliaThreading(plugin.getServer())
-                    && !FoliaScheduler.isOwnedByCurrentRegion(world, chunk.x(), chunk.z())) {
-                return false;
+    public DeferredChecks deferredChecks() {
+        deferred.keySet().removeIf(portalId -> registry.get(portalId) == null);
+        int unloadedChunks = 0;
+        ArrayList<UUID> splitRegions = new ArrayList<>();
+        for (Map.Entry<UUID, Deferral> entry : deferred.entrySet()) {
+            if (entry.getValue() == Deferral.UNLOADED_CHUNKS) {
+                unloadedChunks++;
+            } else {
+                splitRegions.add(entry.getKey());
             }
         }
-        return true;
+        splitRegions.sort(null);
+        return new DeferredChecks(unloadedChunks, List.copyOf(splitRegions));
+    }
+
+    private Deferral deferral(World world, PortalRecord record) {
+        boolean folia = FoliaScheduler.isFoliaThreading(plugin.getServer());
+        return deferral(record.chunks(),
+                chunk -> world.isChunkLoaded(chunk.x(), chunk.z()),
+                chunk -> !folia || FoliaScheduler.isOwnedByCurrentRegion(world, chunk.x(), chunk.z()));
+    }
+
+    static Deferral deferral(Set<ChunkKey> chunks, Predicate<ChunkKey> loaded, Predicate<ChunkKey> owned) {
+        for (ChunkKey chunk : chunks) {
+            if (!loaded.test(chunk)) {
+                return Deferral.UNLOADED_CHUNKS;
+            }
+        }
+        for (ChunkKey chunk : chunks) {
+            if (!owned.test(chunk)) {
+                return Deferral.SPLIT_REGIONS;
+            }
+        }
+        return null;
+    }
+
+    enum Deferral {
+        UNLOADED_CHUNKS,
+        SPLIT_REGIONS
+    }
+
+    public record DeferredChecks(int unloadedChunks, List<UUID> splitRegions) {
     }
 }

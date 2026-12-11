@@ -108,7 +108,7 @@ config = "{prefix}&r &7› &7&7יצירה:&r {enabled} &8|&r &7שפה:&r &f{lang
 portals = "{prefix}&r &7› &7&7פורטלים מנוהלים:&r &f{portals}&r &8|&r &7תאים פנימיים:&r &f{cells}&r"
 repair = "{prefix}&r &7› &7&7בדיקות תיקון ממתינות:&r &f{unloaded}&r &7בצ'אנקים שאינם טעונים&r &8|&r &f{split}&r &7חוצות אזורי Folia&r"
 attempts = "{prefix}&r &7› &7&7ניסיונות:&r &f{attempts}&r &8|&r &7נוצרו:&r &a{created}&r &8|&r &7נדחו:&r &c{rejected}&r"
-compatibility = "{prefix}&r &7› &7&7תוצר בנייה:&r &fJava 25 / Bukkit 26.1-26.3&r &8|&r &7מתזמן:&r &f{scheduler}&r"
+compatibility = "{prefix}&r &7› &7&7תוצר בנייה:&r &fJava 25 / Bukkit 26.1-26.4&r &8|&r &7מתזמן:&r &f{scheduler}&r"
 
 [command.description]
 version = "הצגת הגרסה המותקנת של {prefix}"

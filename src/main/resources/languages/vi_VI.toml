@@ -107,7 +107,7 @@ config = "{prefix}&r &7› &7&7Tạo cổng:&r {enabled} &8|&r &7Ngôn ngữ:&r 
 portals = "{prefix}&r &7› &7&7Cổng được quản lý:&r &f{portals}&r &8|&r &7Ô bên trong:&r &f{cells}&r"
 repair = "{prefix}&r &7› &7&7Kiểm tra sửa chữa đang chờ:&r &f{unloaded}&r &7trong chunk chưa tải&r &8|&r &f{split}&r &7trải qua nhiều vùng Folia&r"
 attempts = "{prefix}&r &7› &7&7Số lần thử:&r &f{attempts}&r &8|&r &7Đã tạo:&r &a{created}&r &8|&r &7Bị từ chối:&r &c{rejected}&r"
-compatibility = "{prefix}&r &7› &7&7Bản dựng:&r &fJava 25 / Bukkit 26.1-26.3&r &8|&r &7Bộ lập lịch:&r &f{scheduler}&r"
+compatibility = "{prefix}&r &7› &7&7Bản dựng:&r &fJava 25 / Bukkit 26.1-26.4&r &8|&r &7Bộ lập lịch:&r &f{scheduler}&r"
 
 [command.description]
 version = "Hiển thị phiên bản {prefix} đã cài đặt"

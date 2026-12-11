@@ -107,7 +107,7 @@ config = "{prefix}&r &7› &7&7Aanmaken:&r {enabled} &8|&r &7Taal:&r &f{language
 portals = "{prefix}&r &7› &7&7Beheerde portalen:&r &f{portals}&r &8|&r &7Binnencellen:&r &f{cells}&r"
 repair = "{prefix}&r &7› &7&7Wachtende reparatiecontroles:&r &f{unloaded}&r &7in niet-geladen chunks&r &8|&r &f{split}&r &7verspreid over Folia-regio's&r"
 attempts = "{prefix}&r &7› &7&7Pogingen:&r &f{attempts}&r &8|&r &7Aangemaakt:&r &a{created}&r &8|&r &7Geweigerd:&r &c{rejected}&r"
-compatibility = "{prefix}&r &7› &7&7Artefact:&r &fJava 25 / Bukkit 26.1-26.3&r &8|&r &7Planner:&r &f{scheduler}&r"
+compatibility = "{prefix}&r &7› &7&7Artefact:&r &fJava 25 / Bukkit 26.1-26.4&r &8|&r &7Planner:&r &f{scheduler}&r"
 
 [command.description]
 version = "De geïnstalleerde versie van {prefix} tonen"

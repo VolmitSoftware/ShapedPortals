@@ -108,7 +108,7 @@ config = "{prefix}&r &7› &7&7Luonti:&r {enabled} &8|&r &7Kieli:&r &f{language}
 portals = "{prefix}&r &7› &7&7Hallinnoidut portaalit:&r &f{portals}&r &8|&r &7Sisäsolut:&r &f{cells}&r"
 repair = "{prefix}&r &7› &7&7Odottavat korjaustarkistukset:&r &f{unloaded}&r &7lataamattomissa chunkeissa&r &8|&r &f{split}&r &7usean Folia-alueen välillä&r"
 attempts = "{prefix}&r &7› &7&7Yritykset:&r &f{attempts}&r &8|&r &7Luotu:&r &a{created}&r &8|&r &7Hylätty:&r &c{rejected}&r"
-compatibility = "{prefix}&r &7› &7&7Artefakti:&r &fJava 25 / Bukkit 26.1-26.3&r &8|&r &7Ajastin:&r &f{scheduler}&r"
+compatibility = "{prefix}&r &7› &7&7Artefakti:&r &fJava 25 / Bukkit 26.1-26.4&r &8|&r &7Ajastin:&r &f{scheduler}&r"
 
 [command.description]
 version = "Näytä lisäosan {prefix} asennettu versio"

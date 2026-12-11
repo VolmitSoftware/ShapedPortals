@@ -108,7 +108,7 @@ config = "{prefix}&r &7› &7&7Oluşturma:&r {enabled} &8|&r &7Dil:&r &f{languag
 portals = "{prefix}&r &7› &7&7Yönetilen geçitler:&r &f{portals}&r &8|&r &7İç hücreler:&r &f{cells}&r"
 repair = "{prefix}&r &7› &7&7Bekleyen onarım kontrolleri:&r &f{unloaded}&r &7yüklenmemiş chunk'larda&r &8|&r &f{split}&r &7birden fazla Folia bölgesine yayılmış&r"
 attempts = "{prefix}&r &7› &7&7Denemeler:&r &f{attempts}&r &8|&r &7Oluşturulan:&r &a{created}&r &8|&r &7Reddedilen:&r &c{rejected}&r"
-compatibility = "{prefix}&r &7› &7&7Derleme:&r &fJava 25 / Bukkit 26.1-26.3&r &8|&r &7Zamanlayıcı:&r &f{scheduler}&r"
+compatibility = "{prefix}&r &7› &7&7Derleme:&r &fJava 25 / Bukkit 26.1-26.4&r &8|&r &7Zamanlayıcı:&r &f{scheduler}&r"
 
 [command.description]
 version = "Yüklü {prefix} sürümünü göster"

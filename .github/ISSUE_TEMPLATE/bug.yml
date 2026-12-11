@@ -9,7 +9,7 @@ body:
       value: |
         Make sure you're on the [latest release](https://github.com/VolmitSoftware/ShapedPortals/releases/latest) and that it hasn't [already been reported](https://github.com/VolmitSoftware/ShapedPortals/issues?q=is%3Aissue).
 
-        ShapedPortals supports Minecraft 26.1 through 26.3 on Bukkit-compatible servers, including Paper and Folia, with Java 25.
+        ShapedPortals supports Minecraft 26.1 through 26.4 on Bukkit-compatible servers, including Paper and Folia, with Java 25.
   - type: textarea
     id: issue
     attributes:
@@ -62,6 +62,7 @@ body:
     attributes:
       label: Minecraft version
       options:
+        - "26.4"
         - "26.3"
         - "26.2"
         - "26.1"

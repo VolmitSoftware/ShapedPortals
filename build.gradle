@@ -33,7 +33,7 @@ tasks.named('slimJar').get()
 group = 'com.volmit'
 String shapedportalsVersion = providers.gradleProperty('shapedportalsVersion').get()
 version = shapedportalsVersion
-ext.bukkitMinecraftRange = providers.gradleProperty('bukkitMinecraftRange').getOrElse('26.1-26.3')
+ext.bukkitMinecraftRange = providers.gradleProperty('bukkitMinecraftRange').getOrElse('26.1-26.4')
 
 String mainClass = 'com.volmit.shapedportals.ShapedPortals'
 String apiVersion = '26.1'
@@ -468,10 +468,30 @@ configurations {
             attribute(org.gradle.api.attributes.java.TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 25)
         }
     }
+    paper264Compatibility {
+        canBeConsumed = false
+        canBeResolved = true
+        attributes {
+            attribute(org.gradle.api.attributes.Usage.USAGE_ATTRIBUTE,
+                    objects.named(org.gradle.api.attributes.Usage, org.gradle.api.attributes.Usage.JAVA_API))
+            attribute(org.gradle.api.attributes.java.TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 25)
+        }
+    }
+    spigot264Compatibility {
+        canBeConsumed = false
+        canBeResolved = true
+        attributes {
+            attribute(org.gradle.api.attributes.Usage.USAGE_ATTRIBUTE,
+                    objects.named(org.gradle.api.attributes.Usage, org.gradle.api.attributes.Usage.JAVA_API))
+            attribute(org.gradle.api.attributes.java.TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 25)
+        }
+    }
 }
 
 dependencies {
     paper263Compatibility('io.papermc.paper:paper-api:26.3.build.25-alpha')
+    paper264Compatibility('io.papermc.paper:paper-api:26.4.build.58-alpha')
+    spigot264Compatibility('org.spigotmc:spigot-api:26.4-R0.1-SNAPSHOT')
 }
 
 tasks.register('compilePaper263Compatibility', JavaCompile) {
@@ -486,8 +506,34 @@ tasks.register('compilePaper263Compatibility', JavaCompile) {
     options.release.set(25)
 }
 
+tasks.register('compilePaper264Compatibility', JavaCompile) {
+    source = sourceSets.main.java
+    classpath = configurations.paper264Compatibility + files(sourceSets.main.compileClasspath.filter { File dependency ->
+        !dependency.name.startsWith('paper-api-') && !dependency.name.startsWith('spigot-api-')
+    })
+    destinationDirectory.set(layout.buildDirectory.dir('classes/java/paper264Compatibility'))
+    options.annotationProcessorPath = configurations.annotationProcessor
+    options.compilerArgs.add('-parameters')
+    options.encoding = 'UTF-8'
+    options.release.set(25)
+}
+
+tasks.register('compileSpigot264Compatibility', JavaCompile) {
+    source = sourceSets.main.java
+    classpath = configurations.spigot264Compatibility + files(sourceSets.main.compileClasspath.filter { File dependency ->
+        !dependency.name.startsWith('paper-api-') && !dependency.name.startsWith('spigot-api-')
+    })
+    destinationDirectory.set(layout.buildDirectory.dir('classes/java/spigot264Compatibility'))
+    options.annotationProcessorPath = configurations.annotationProcessor
+    options.compilerArgs.add('-parameters')
+    options.encoding = 'UTF-8'
+    options.release.set(25)
+}
+
 tasks.named('check').configure {
     dependsOn(tasks.named('compilePaper263Compatibility'))
+    dependsOn(tasks.named('compilePaper264Compatibility'))
+    dependsOn(tasks.named('compileSpigot264Compatibility'))
 }
 
 tasks.register('prepareRelease', Sync) {

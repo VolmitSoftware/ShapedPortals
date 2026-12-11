@@ -109,7 +109,7 @@ upload = "공개 업로드가 활성화된 경우 보고서 업로드"
 
 [command.status]
 attempts = "{prefix}&r &7› &7&7시도:&r &f{attempts}&r &8|&r &7생성됨:&r &a{created}&r &8|&r &7거부됨:&r &c{rejected}&r"
-compatibility = "{prefix}&r &7› &7&7빌드:&r &fJava 25 / Bukkit 26.1-26.3&r &8|&r &7스케줄러:&r &f{scheduler}&r"
+compatibility = "{prefix}&r &7› &7&7빌드:&r &fJava 25 / Bukkit 26.1-26.4&r &8|&r &7스케줄러:&r &f{scheduler}&r"
 config = "{prefix}&r &7› &7&7차원문 생성:&r {enabled} &8|&r &7언어:&r &f{language}&r &8|&r &7핫 리로드:&r {hot_reload}"
 header = "{prefix}&r &7› &7&7런타임&r"
 portals = "{prefix}&r &7› &7&7관리 대상 차원문:&r &f{portals}&r &8|&r &7내부 칸:&r &f{cells}&r"

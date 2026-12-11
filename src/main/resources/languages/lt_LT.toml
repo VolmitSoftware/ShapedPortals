@@ -107,7 +107,7 @@ config = "{prefix}&r &7› &7&7Kūrimas:&r {enabled} &8|&r &7Kalba:&r &f{languag
 portals = "{prefix}&r &7› &7&7Valdomi portalai:&r &f{portals}&r &8|&r &7Vidiniai langeliai:&r &f{cells}&r"
 repair = "{prefix}&r &7› &7&7Laukiantys taisymo patikrinimai:&r &f{unloaded}&r &7neįkeltuose chunkuose&r &8|&r &f{split}&r &7keliuose Folia regionuose&r"
 attempts = "{prefix}&r &7› &7&7Bandymai:&r &f{attempts}&r &8|&r &7Sukurta:&r &a{created}&r &8|&r &7Atmesta:&r &c{rejected}&r"
-compatibility = "{prefix}&r &7› &7&7Versija skirta:&r &fJava 25 / Bukkit 26.1-26.3&r &8|&r &7Planuoklis:&r &f{scheduler}&r"
+compatibility = "{prefix}&r &7› &7&7Versija skirta:&r &fJava 25 / Bukkit 26.1-26.4&r &8|&r &7Planuoklis:&r &f{scheduler}&r"
 
 [command.description]
 version = "Rodyti įdiegtą {prefix} versiją"

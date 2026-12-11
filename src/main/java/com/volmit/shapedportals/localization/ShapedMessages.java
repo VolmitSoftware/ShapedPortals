@@ -40,7 +40,7 @@ public final class ShapedMessages {
     public static final TextKey STATUS_PORTALS = prefixed("command.status.portals", "&7Managed portals:&r &f{portals}&r &8|&r &7Interior cells:&r &f{cells}&r");
     public static final TextKey STATUS_REPAIR = prefixed("command.status.repair", "&7Repair checks waiting:&r &f{unloaded}&r &7in unloaded chunks&r &8|&r &f{split}&r &7across Folia regions&r");
     public static final TextKey STATUS_ATTEMPTS = prefixed("command.status.attempts", "&7Attempts:&r &f{attempts}&r &8|&r &7Created:&r &a{created}&r &8|&r &7Rejected:&r &c{rejected}&r");
-    public static final TextKey STATUS_COMPATIBILITY = prefixed("command.status.compatibility", "&7Artifact:&r &fJava 25 / Bukkit 26.1-26.3&r &8|&r &7Scheduler:&r &f{scheduler}&r");
+    public static final TextKey STATUS_COMPATIBILITY = prefixed("command.status.compatibility", "&7Artifact:&r &fJava 25 / Bukkit 26.1-26.4&r &8|&r &7Scheduler:&r &f{scheduler}&r");
 
     public static final TextKey PORTAL_NETHER_CREATED = prefixed("portal.notice.nether_created", "&aCreated&7 a shaped Nether portal with &f{blocks}&7 interior blocks.&r");
     public static final TextKey PORTAL_END_CREATED = prefixed("portal.notice.end_created", "&aCreated&7 a shaped End portal with &f{blocks}&7 interior blocks.&r");

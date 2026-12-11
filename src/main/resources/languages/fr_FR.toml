@@ -107,7 +107,7 @@ config = "{prefix}&r &7› &7&7Création :&r {enabled} &8|&r &7Langue :&r &f{lan
 portals = "{prefix}&r &7› &7&7Portails gérés :&r &f{portals}&r &8|&r &7Cellules intérieures :&r &f{cells}&r"
 repair = "{prefix}&r &7› &7&7Vérifications de réparation en attente :&r &f{unloaded}&r &7dans des chunks non chargés&r &8|&r &f{split}&r &7à cheval sur plusieurs régions Folia&r"
 attempts = "{prefix}&r &7› &7&7Tentatives :&r &f{attempts}&r &8|&r &7Créés :&r &a{created}&r &8|&r &7Refusés :&r &c{rejected}&r"
-compatibility = "{prefix}&r &7› &7&7Artefact :&r &fJava 25 / Bukkit 26.1-26.3&r &8|&r &7Planificateur :&r &f{scheduler}&r"
+compatibility = "{prefix}&r &7› &7&7Artefact :&r &fJava 25 / Bukkit 26.1-26.4&r &8|&r &7Planificateur :&r &f{scheduler}&r"
 
 [command.description]
 version = "Afficher la version installée de {prefix}"

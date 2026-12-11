@@ -109,7 +109,7 @@ upload = "啟用公開上傳時上傳報告"
 
 [command.status]
 attempts = "{prefix}&r &7› &7&7嘗試：&r &f{attempts}&r &8|&r &7已建立：&r &a{created}&r &8|&r &7已拒絕：&r &c{rejected}&r"
-compatibility = "{prefix}&r &7› &7&7建置：&r &fJava 25 / Bukkit 26.1-26.3&r &8|&r &7排程器：&r &f{scheduler}&r"
+compatibility = "{prefix}&r &7› &7&7建置：&r &fJava 25 / Bukkit 26.1-26.4&r &8|&r &7排程器：&r &f{scheduler}&r"
 config = "{prefix}&r &7› &7&7傳送門建立：&r {enabled} &8|&r &7語言：&r &f{language}&r &8|&r &7熱重載：&r {hot_reload}"
 header = "{prefix}&r &7› &7&7執行狀態&r"
 portals = "{prefix}&r &7› &7&7受管傳送門：&r &f{portals}&r &8|&r &7內部格數：&r &f{cells}&r"

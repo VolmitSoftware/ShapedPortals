@@ -4,7 +4,7 @@ Custom-shaped Nether and horizontal End portals with saved records, integrity re
 
 ## Requirements
 
-- Minecraft 26.1 through 26.3 on Spigot, Paper, Folia, or a compatible server.
+- Minecraft 26.1 through 26.4 on Spigot, Paper, Folia, or a compatible server.
 - Java 25.
 - Network access for dependency downloads on the first start.
 

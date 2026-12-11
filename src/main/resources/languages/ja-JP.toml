@@ -109,7 +109,7 @@ upload = "公開アップロードが有効な場合にレポートをアップ�
 
 [command.status]
 attempts = "{prefix}&r &7› &7&7試行：&r &f{attempts}&r &8|&r &7作成：&r &a{created}&r &8|&r &7拒否：&r &c{rejected}&r"
-compatibility = "{prefix}&r &7› &7&7ビルド：&r &fJava 25 / Bukkit 26.1-26.3&r &8|&r &7スケジューラー：&r &f{scheduler}&r"
+compatibility = "{prefix}&r &7› &7&7ビルド：&r &fJava 25 / Bukkit 26.1-26.4&r &8|&r &7スケジューラー：&r &f{scheduler}&r"
 config = "{prefix}&r &7› &7&7ポータル作成：&r {enabled} &8|&r &7言語：&r &f{language}&r &8|&r &7ホットリロード：&r {hot_reload}"
 header = "{prefix}&r &7› &7&7ランタイム&r"
 portals = "{prefix}&r &7› &7&7管理対象ポータル：&r &f{portals}&r &8|&r &7内部セル：&r &f{cells}&r"

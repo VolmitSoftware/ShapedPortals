@@ -109,7 +109,7 @@ upload = "启用公开上传时上传报告"
 
 [command.status]
 attempts = "{prefix}&r &7› &7&7尝试：&r &f{attempts}&r &8|&r &7已创建：&r &a{created}&r &8|&r &7已拒绝：&r &c{rejected}&r"
-compatibility = "{prefix}&r &7› &7&7构建：&r &fJava 25 / Bukkit 26.1-26.3&r &8|&r &7调度器：&r &f{scheduler}&r"
+compatibility = "{prefix}&r &7› &7&7构建：&r &fJava 25 / Bukkit 26.1-26.4&r &8|&r &7调度器：&r &f{scheduler}&r"
 config = "{prefix}&r &7› &7&7传送门创建：&r {enabled} &8|&r &7语言：&r &f{language}&r &8|&r &7热重载：&r {hot_reload}"
 header = "{prefix}&r &7› &7&7运行状态&r"
 portals = "{prefix}&r &7› &7&7受管传送门：&r &f{portals}&r &8|&r &7内部格数：&r &f{cells}&r"

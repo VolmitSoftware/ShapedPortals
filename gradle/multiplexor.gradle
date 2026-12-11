@@ -4,8 +4,6 @@ afterEvaluate {
         schema: 1,
         id: 'shapedportals',
         name: 'ShapedPortals',
-        sandbox: 'per-target',
-        parallelTargets: true,
         sourceDependencies: ['volmlib', 'wormholes'],
         targets: [[
             id: 'bukkit',

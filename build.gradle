@@ -33,7 +33,7 @@ tasks.named('slimJar').get()
 group = 'com.volmit'
 String shapedportalsVersion = providers.gradleProperty('shapedportalsVersion').get()
 version = shapedportalsVersion
-ext.bukkitMinecraftRange = providers.gradleProperty('bukkitMinecraftRange').getOrElse('26.1-26.4')
+ext.bukkitMinecraftRange = providers.gradleProperty('bukkitMinecraftRange').getOrElse('26.1-26.4.1')
 
 String mainClass = 'com.volmit.shapedportals.ShapedPortals'
 String apiVersion = '26.1'
@@ -490,8 +490,8 @@ configurations {
 
 dependencies {
     paper263Compatibility('io.papermc.paper:paper-api:26.3.build.25-alpha')
-    paper264Compatibility('io.papermc.paper:paper-api:26.4.build.58-alpha')
-    spigot264Compatibility('org.spigotmc:spigot-api:26.4-R0.1-SNAPSHOT')
+    paper264Compatibility('io.papermc.paper:paper-api:26.4.1.build.81-alpha')
+    spigot264Compatibility('org.spigotmc:spigot-api:26.4.1-R0.1-SNAPSHOT')
 }
 
 tasks.register('compilePaper263Compatibility', JavaCompile) {

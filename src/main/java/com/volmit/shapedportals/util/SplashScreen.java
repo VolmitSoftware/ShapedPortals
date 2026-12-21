@@ -56,7 +56,7 @@ public final class SplashScreen {
                 "ShapedPortals, Free-form Nether and End Portals",
                 "Version: " + version,
                 "By: VolmitSoftware (Arcane Arts) | VolmitSoftware.com",
-                "Server: " + server + " | MC Support: 26.1-26.4",
+                "Server: " + server + " | MC Support: 26.1-26.4.1",
                 "Java: " + javaVersion + " | Date: " + date
         };
     }

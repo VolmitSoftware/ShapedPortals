@@ -18,10 +18,12 @@ See the [wiki](https://docs.volmitsoftware.com/shapedportals), [configuration re
 
 ## Build
 
-Use Java 25. Build the sibling `Wormholes` API with its `apiJar` task first, or supply `-PwormholesApiJar=<path>`. From the ShapedPortals repository:
+Use Java 25. Build the sibling `Wormholes` API with its `apiJar` task first, or supply `-PwormholesApiJar=<path>`. On Windows, use `.\gradlew.bat`.
 
-```powershell
-.\gradlew.bat build buildSwiftSwamp
+```bash
+git clone https://github.com/VolmitSoftware/ShapedPortals.git
+cd ShapedPortals
+./gradlew build buildSwiftSwamp
 ```
 
-The build resolves local VolmLib automatically and stages the verified distribution as `../BUILDS/ShapedPortals.jar`. Override the staging directory with `-PbuildsDirectory=<path>`. See [building from source](https://docs.volmitsoftware.com/shapedportals/04-architecture-limits#build-from-source) for dependency and publication details.
+`buildSwiftSwamp` stages the verified distribution as `../BUILDS/ShapedPortals.jar`. Override the staging directory with `-PbuildsDirectory=<path>`. A `VolmLib` checkout beside this folder is used when its `volmLibVersion` is the same as in `gradle.properties` here; another version stops the build. `-PuseLocalVolmLib=false` takes the published VolmLib. See [building from source](https://docs.volmitsoftware.com/shapedportals/04-architecture-limits#build-from-source) for dependency and publication details.

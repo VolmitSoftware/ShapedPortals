@@ -15,7 +15,7 @@ buildscript {
         maven { url = uri('https://jitpack.io') }
     }
     dependencies {
-        classpath('com.github.VolmitSoftware.VolmLib:packaging:master-SNAPSHOT')
+        classpath("com.github.VolmitSoftware.VolmLib:packaging:${gradle.ext.volmLibVersion}")
     }
 }
 
@@ -38,9 +38,6 @@ ext.bukkitMinecraftRange = providers.gradleProperty('bukkitMinecraftRange').getO
 String mainClass = 'com.volmit.shapedportals.ShapedPortals'
 String apiVersion = '26.1'
 String relocatedLibraryPackage = 'com.volmit.shapedportals.libs'
-String volmLibCoordinate = providers.gradleProperty('volmLibCoordinate')
-    .orElse('com.github.VolmitSoftware:VolmLib:master-SNAPSHOT')
-    .get()
 Provider<String> wormholesApiJar = providers.gradleProperty('wormholesApiJar')
     .orElse(providers.fileContents(layout.projectDirectory.file('../Wormholes/gradle.properties')).asText.map { String contents ->
         Properties wormholesProperties = new Properties()
@@ -159,10 +156,7 @@ configurations {
 dependencies {
     compileOnly('org.spigotmc:spigot-api:26.1-R0.1-SNAPSHOT')
     compileOnly(files(wormholesApiJar))
-    implementation(volmLibCoordinate) {
-        changing = true
-        transitive = false
-    }
+    implementation("com.github.VolmitSoftware.VolmLib:volmlib-shared:${gradle.ext.volmLibVersion}") { transitive = false }
     implementation('de.crazydev22.slimjar.helper:spigot:2.1.9')
     slimApi('com.google.code.gson:gson:2.10.1')
     slimApi('com.moandjiezana.toml:toml4j:0.7.2')
@@ -436,7 +430,6 @@ tasks.named('publishToMavenLocal').configure {
 
 configurations.configureEach {
     resolutionStrategy.cacheChangingModulesFor(0, 'seconds')
-    resolutionStrategy.cacheDynamicVersionsFor(0, 'seconds')
 }
 
 pluginPackaging {
